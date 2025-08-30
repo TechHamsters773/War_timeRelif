@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>War-time Relief Web3 Demo</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ethers v6 (UMD) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.11.1/ethers.umd.min.js" crossorigin="anonymous"></script>
+
+  <!-- Coinbase Wallet SDK (UMD v4). NOTE: your page.js should use the UMD-safe constructor path -->
+  <script src="https://cdn.jsdelivr.net/npm/@coinbase/wallet-sdk/dist/CoinbaseWalletSDK.umd.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+
+
+  
+</head>
+
+<body class="min-h-screen bg-slate-50">
+  <!-- Header -->
+   
+  <header class="sticky top-0 z-10 backdrop-blur border-b b
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-slate-900 text-white grid place-items-center shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke-width="1.5"/>
+            <path d="M8 12l2 2 4-4" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-semibold leading-tight">War-time Relief Web3 Demo</h1>
+          <p class="text-xs text-slate-500 -mt-0.5">Trust • Transparency • Borderless Relief</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="connect-coinbase" class="btn btn-primary rounded-full shadow-sm">Connect Coinbase</button>
+        <button id="connect-browser"  class="btn rounded-full shadow-sm">Connect Browser Wallet</button>
+        <span id="who" class="text-xs text-slate-500"></span>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <div id="tabs" class="flex gap-2 overflow-x-auto">
+        <button data-tab="verify" class="tab btn rounded-full shadow-sm tab-active">Verify News</button>
+        <button data-tab="funds"  class="tab btn rounded-full shadow-sm">Donations & Transparency</button>
+        <button data-tab="reports" class="tab btn rounded-full shadow-sm">Citizen Reports</button>
+        <button data-tab="dao"     class="tab btn rounded-full shadow-sm">Relief DAO</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- VERIFY -->
+    <section id="panel-verify" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 card">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-semibold">Fake News Verification (Oracle-simulated)</h3>
+          <span class="text-xs px-2 py-1 rounded-full border border-slate-300">Oracle Demo</span>
+        </div>
+        <div class="space-y-3">
+          <input id="news-url"   class="input" placeholder="https://example.com/post/123 or 'City X under attack'">
+          <textarea id="news-notes" rows="5" class="input" placeholder="Context / Notes (optional): Who posted it? Time? Location?"></textarea>
+          <button id="btn-verify" class="btn btn-primary">Verify via Oracle</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="text-lg font-semibold mb-3">Outcome</h3>
+        <div id="verify-outcome" class="text-sm text-slate-700 whitespace-pre-wrap min-h-[72px]">
+          No check yet. Enter a claim and click Verify.
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDS (Donations + Transparency + Analytics) -->
+    <section id="panel-funds" class="hidden space-y-6">
+      <h2 class="text-2xl font-semibold">💸 Donations & Transparency</h2>
+
+      <!-- Donate -->
+      <div class="card space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Donate (Sepolia)</h3>
+          <span class="text-xs px-2 py-1 rounded-full border">Demo or Contract</span>
+        </div>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="md:col-span-2">
+            <label class="text-sm text-slate-600">Amount (ETH)</label>
+            <input id="donation-amount" value="0.01" class="input mt-1" />
+            <label class="text-sm text-slate-600 mt-3 block">Note (optional)</label>
+            <input id="donation-note" placeholder="e.g., For medical supplies" class="input mt-1" />
+          </div>
+          <div class="flex items-end">
+            <button id="btn-donate" class="btn btn-primary w-full">Send Donation</button>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">
+          To use your <code>ReliefFund</code> contract, set <span class="mono">RELIEF_FUND</span> and <span class="mono">RELIEF_FUND_ABI</span> in <code>page.js</code>.
+          Emits <span class="mono">Donation(donor, amount, note)</span>.
+        </p>
+      </div>
+
+      <!-- Transparency -->
+      <div class="card">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-semibold">Recent Donations</h3>
+          <div class="flex items-center gap-2">
+            <label class="text-xs text-slate-600">From last</label>
+            <select id="donation-window" class="input" style="width: 9rem;">
+              <option value="10000">10,000 blocks</option>
+              <option value="50000">50,000 blocks</option>
+              <option value="0">All</option>
+            </select>
+            <button id="btn-refresh-donations" class="btn">Refresh</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left border-b">
+                <th class="py-2">Block Time</th>
+                <th>Donor</th>
+                <th>Amount (ETH)</th>
+                <th>Tx</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="donation-rows">
+              <tr><td class="py-2 text-slate-500" colspan="5">No rows yet — make a donation or click Refresh.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">If contract ABI/address are set, rows come from on-chain <span class="mono">Donation</span> events; otherwise demo storage.</p>
+      </div>
+
+      <!-- Analytics -->
+      <div class="card">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-semibold">Analytics</h3>
+          <span class="text-xs px-2 py-1 rounded-full border">Auto-updates</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-medium mb-2">Total Donations Over Time</h4>
+            <canvas id="chart-total" class="max-h-64"></canvas>
+          </div>
+          <div>
+            <h4 class="font-medium mb-2">Top Donors</h4>
+            <canvas id="chart-top" class="max-h-64"></canvas>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-3">
+          Charts are built from on-chain <code>Donation</code> events when a contract is set, or from demo data otherwise.
+        </p>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="panel-reports" class="hidden card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Citizen Reports</h3>
+        <span class="text-xs px-2 py-1 rounded-full border">Demo or Contract</span>
+      </div>
+      <input    id="report-claim" class="input" placeholder="Short claim or title" />
+      <textarea id="report-notes" class="input" rows="4" placeholder="Details / context (who/when/where)"></textarea>
+      <button   id="btn-send-report" class="btn btn-primary">Submit Report</button>
+
+      <div>
+        <h4 class="font-semibold mt-4 mb-2">Recent Reports</h4>
+        <ul id="report-list" class="text-sm space-y-2"></ul>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        To write on-chain, set <span class="mono">REPORT_REGISTRY</span> and <span class="mono">REPORT_REGISTRY_ABI</span> in <code>page.js</code>.
+      </p>
+    </section>
+
+    <!-- DAO -->
+    <section id="panel-dao" class="hidden card space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Relief DAO</h3>
+        <span class="text-xs px-2 py-1 rounded-full border">Demo or Contract</span>
+      </div>
+
+      <input  id="dao-proposal" class="input" placeholder="Proposal: e.g., Allocate 2 ETH to Clinic A" />
+      <button id="btn-create-proposal" class="btn btn-primary">Create Proposal</button>
+
+      <div class="mt-2">
+        <h4 class="font-semibold mb-2">Open Proposals</h4>
+        <ul id="dao-proposals" class="text-sm space-y-3"></ul>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        To go on-chain, set <span class="mono">DAO_ADDRESS</span> and <span class="mono">DAO_ABI</span> in <code>page.js</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="py-10 text-center text-xs text-slate-500">
+    © <span id="year"></span> War-time Relief Demo — Sepolia testnet only.
+  </footer>
+
+  <!-- IMPORTANT: load your app logic AFTER libraries -->
+  <script src="./page.js"></script>
+</body>
+</html>

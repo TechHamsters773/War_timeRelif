@@ -1,0 +1,149 @@
+/* ===== General ===== */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(to bottom right, #578bbf, #07080b, #f3f4f6);
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ===== Header ===== */
+header {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+/* Logo circle */
+header .w-10 {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* ===== Tabs ===== */
+.tab {
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+.tab:hover {
+  background: #f1f5f9;
+}
+
+.tab-active {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+/* ===== Cards ===== */
+.card {
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+  padding: 1.5rem;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  border-radius: .75rem;
+  padding: .6rem 1.2rem;
+  font-weight: 500;
+  border: 1px solid #cbd5e1;
+  transition: all .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e293b, #334155);
+}
+
+/* ===== Inputs & Textareas ===== */
+.input {
+  width: 100%;
+  border-radius: .75rem;
+  border: 1px solid #cbd5e1;
+  padding: .6rem .9rem;
+  transition: border .2s ease, box-shadow .2s ease;
+  background: #f9fafb;
+}
+
+.input:focus {
+  border-color: #0f172a;
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(15,23,42,.15);
+}
+
+/* ===== Tables ===== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+}
+
+thead {
+  background: #f8fafc;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ===== Lists ===== */
+#report-list li, #dao-proposals li {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #f9fafb;
+  transition: background .2s ease;
+}
+
+#report-list li:hover, #dao-proposals li:hover {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+/* ===== Footer ===== */
+footer {
+  color: #64748b;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
